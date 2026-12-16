@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمد &amp; إسراء | حكايتنا الحلوة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Floating ambient background petals & hearts -->
+  <div id="ambient-particles" aria-hidden="true"></div>
+  <!-- Burst celebration container -->
+  <div id="confetti-layer" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       1. ENVELOPE INTRO OVERLAY
+       ========================================================= -->
+  <div id="intro-overlay" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+    <div class="intro-card">
+      <div class="intro-sparkles" aria-hidden="true">✨ 💕 ✨</div>
+      <p id="intro-badge" class="intro-badge">رسالة خاصة جداً</p>
+      <h1 id="intro-title" class="intro-title">عندك مفاجأة صغيرة</h1>
+      <p id="intro-subtitle" class="intro-subtitle">اضغطي على الظرف عشان تفتحي عالمنا الصغير</p>
+
+      <button id="envelope-btn" class="envelope-wrapper" type="button" aria-label="افتحي الرسالة">
+        <div class="envelope">
+          <div class="envelope-back"></div>
+          <div class="envelope-letter">
+            <span class="letter-heart">💌</span>
+            <span id="envelope-preview-text" class="letter-text">بحبك دايماً</span>
+          </div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">❤</div>
+        </div>
+      </button>
+
+      <!-- Optional Passcode Box (controlled from config.js) -->
+      <div id="passcode-box" class="passcode-box hidden">
+        <p id="passcode-hint" class="passcode-hint"></p>
+        <div class="passcode-row">
+          <input id="passcode-input" type="password" inputmode="text" placeholder="••••" autocomplete="off" />
+          <button id="passcode-submit" type="button" class="btn-primary">فتح</button>
+        </div>
+        <p id="passcode-error" class="passcode-error hidden"></p>
+      </div>
+
+      <button id="intro-open-btn" class="btn-primary intro-cta" type="button">
+        <span id="intro-open-label">افتحي الهدية ✨</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. TOP NAVIGATION
+       ========================================================= -->
+  <header class="site-header">
+    <nav class="nav-container" aria-label="التنقل الرئيسي">
+      <a href="#hero" class="brand-logo">
+        <span class="brand-heart">❤</span>
+        <span id="nav-couple-names">حكايتنا</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#memories" data-i18n="navMemories">ذكرياتنا</a></li>
+        <li><a href="#questions" data-i18n="navQuestions">أسئلة لينا</a></li>
+        <li><a href="#music" data-i18n="navMusic">أغانينا</a></li>
+        <li><a href="#love-jar" data-i18n="navJar">ليه بحبك</a></li>
+        <li><a href="#open-when" data-i18n="navLetters">رسائل ليكِ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="lang-toggle" class="pill-btn" type="button" title="Switch Language">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         3. HERO & LIVE LOVE COUNTER
+         ========================================================= -->
+    <section id="hero" class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="couple-pill" id="hero-pill">✨ لكل لحظة حلوة بينا ✨</div>
+        <h1 class="hero-title" id="hero-title">أهلاً بيكِ في عالمنا، يا أغلى الناس</h1>
+        <p class="hero-message" id="hero-message"></p>
+
+        <div class="counter-card">
+          <p class="counter-label" id="counter-label">مع بعض بقى لنا</p>
+          <div class="counter-grid" id="counter-grid">
+            <div class="counter-item">
+              <span class="counter-value" id="cnt-years">0</span>
+              <span class="counter-unit" data-i18n="unitYears">سنين</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="cnt-months">0</span>
+              <span class="counter-unit" data-i18n="unitMonths">شهور</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="cnt-days">0</span>
+              <span class="counter-unit" data-i18n="unitDays">أيام</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="cnt-hours">00</span>
+              <span class="counter-unit" data-i18n="unitHours">ساعات</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="cnt-minutes">00</span>
+              <span class="counter-unit" data-i18n="unitMinutes">دقايق</span>
+            </div>
+            <div class="counter-item">
+              <span class="counter-value" id="cnt-seconds">00</span>
+              <span class="counter-unit" data-i18n="unitSeconds">ثواني</span>
+            </div>
+          </div>
+          <p class="counter-since" id="counter-since"></p>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#memories" class="btn-primary" data-i18n="heroBtnGallery">شوفي ذكرياتنا 📸</a>
+          <button id="hero-play-song" type="button" class="btn-secondary" data-i18n="heroBtnSong">شغّلي أغنيتنا 🎵</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. POLAROID MEMORIES GALLERY
+         ========================================================= -->
+    <section id="memories" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="galleryKicker">ألبوم الصور</span>
+          <h2 class="section-title" data-i18n="galleryTitle">لحظاتنا اللي مبتتنسيش</h2>
+          <p class="section-subtitle" data-i18n="gallerySub">كل صورة هنا ليها حكاية وضحكة وذكرى دافية في قلبي</p>
+        </div>
+
+        <div class="filter-pills" id="gallery-filters" role="tablist"></div>
+        <div class="polaroid-grid" id="polaroid-grid"></div>
+
+        <div id="videos-subsection" class="videos-subsection hidden">
+          <div class="subsection-header">
+            <h3 class="subsection-title" data-i18n="videosTitle">فيديوهاتنا 🎬</h3>
+            <p class="subsection-sub" data-i18n="videosSub">لحظات بالصوت والصورة هتفضل عايشة معانا</p>
+          </div>
+          <div class="videos-grid" id="videos-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. INTERACTIVE QUESTIONS & LOVE QUIZ
+         ========================================================= -->
+    <section id="questions" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="quizKicker">لعب وأسئلة</span>
+          <h2 class="section-title" data-i18n="quizTitle">اختبار حبنا &amp; كروت الأسئلة</h2>
+          <p class="section-subtitle" data-i18n="quizSub">تعالي نشوف فاكرة تفاصيلنا قد إيه، وبعدها اسحبي كارت وجاوبيني</p>
+        </div>
+
+        <div class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-tab="quiz-panel" type="button" data-i18n="tabQuiz">اختبار الذكريات 💘</button>
+          <button class="mode-tab" data-tab="cards-panel" type="button" data-i18n="tabCards">كروت أسئلة لينا 🃏</button>
+          <button class="mode-tab" data-tab="game-panel" type="button" data-i18n="tabGame">لعبة تطابق الصور 🧩</button>
+        </div>
+
+        <!-- TAB 1: MULTIPLE CHOICE LOVE QUIZ -->
+        <div id="quiz-panel" class="tab-panel active">
+          <div class="glass-card quiz-card" id="quiz-card">
+            <div class="quiz-progress-wrap">
+              <div class="quiz-progress-meta">
+                <span id="quiz-step-label">سؤال 1 من 5</span>
+                <span id="quiz-score-badge">النتيجة: 0 ❤</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="quiz-progress-bar"></div>
+              </div>
+            </div>
+
+            <div id="quiz-question-area">
+              <h3 class="quiz-question" id="quiz-question-text"></h3>
+              <div class="quiz-options" id="quiz-options"></div>
+              <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+              <button id="quiz-next-btn" class="btn-primary hidden" type="button" data-i18n="quizNext">السؤال اللي بعده ←</button>
+            </div>
+
+            <div id="quiz-result-area" class="quiz-result hidden">
+              <div class="result-emoji" id="quiz-result-emoji">🥰</div>
+              <h3 class="result-title" id="quiz-result-title"></h3>
+              <p class="result-score" id="quiz-result-score"></p>
+              <p class="result-message" id="quiz-result-message"></p>
+              <button id="quiz-restart-btn" class="btn-primary" type="button" data-i18n="quizRetry">العب تاني ↺</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: COUPLE QUESTION CARDS -->
+        <div id="cards-panel" class="tab-panel hidden">
+          <div class="glass-card prompt-deck-card">
+            <div class="prompt-card-top">
+              <span class="prompt-category" id="prompt-category">سؤال لطيف</span>
+              <span class="prompt-counter" id="prompt-counter">1 / 6</span>
+            </div>
+            <h3 class="prompt-question" id="prompt-question"></h3>
+            <p class="prompt-note" id="prompt-note"></p>
+
+            <label class="sr-only" for="prompt-answer-input">اكتبي إجابتك هنا</label>
+            <textarea
+              id="prompt-answer-input"
+              class="prompt-textarea"
+              rows="3"
+              placeholder="اكتبي إجابتك هنا من قلبك..."
+            ></textarea>
+
+            <div class="prompt-actions">
+              <button id="prompt-prev-btn" class="btn-secondary" type="button" data-i18n="prevCard">السابق</button>
+              <button id="prompt-random-btn" class="btn-secondary" type="button" data-i18n="randomCard">كارت عشوائي 🎲</button>
+              <button id="prompt-next-btn" class="btn-primary" type="button" data-i18n="nextCard">الكارت الجاي</button>
+            </div>
+
+            <div class="prompt-share-row">
+              <button id="copy-answer-btn" class="pill-btn" type="button" data-i18n="copyAnswer">نسخ الإجابة 📋</button>
+              <button id="whatsapp-answer-btn" class="pill-btn pill-whatsapp" type="button" data-i18n="sendWhatsapp">ابعتيها على واتساب 💬</button>
+              <span id="copy-toast" class="copy-toast hidden">اتنسخت! 💕</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PHOTO MEMORY MATCH GAME -->
+        <div id="game-panel" class="tab-panel hidden">
+          <div class="glass-card memory-game-card">
+            <div class="memory-game-top">
+              <div class="memory-stats">
+                <span class="memory-stat-pill" id="game-moves-label">الحركات: 0</span>
+                <span class="memory-stat-pill" id="game-matches-label">المطابقات: 0 / 6</span>
+              </div>
+              <button id="game-restart-btn" class="pill-btn" type="button" data-i18n="gameRestart">لعبة جديدة ↺</button>
+            </div>
+
+            <p class="memory-game-hint" data-i18n="gameHint">اقلبي الكروت وطلّعي كل صورتين شبه بعض عشان تفتحي الهدية 🎁</p>
+
+            <div class="memory-grid" id="memory-grid"></div>
+
+            <div id="game-win-banner" class="memory-win-banner hidden">
+              <div class="result-emoji">🏆💖</div>
+              <h3 class="result-title" data-i18n="gameWinTitle">برافو يا سموكة!</h3>
+              <p id="game-win-stats" class="result-score"></p>
+              <p class="result-message" data-i18n="gameWinReward">كسبتي خروجة في المنتزه + كوباية شاي + وردة حمراء من محمد 🌹☕</p>
+              <button id="game-play-again-btn" class="btn-primary" type="button" data-i18n="gamePlayAgain">العب تاني ↺</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         6. VINYL MUSIC PLAYER & PLAYLIST
+         ========================================================= -->
+    <section id="music" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="musicKicker">مزيكتنا</span>
+          <h2 class="section-title" data-i18n="musicTitle">الأغاني اللي بتفكرني بيكِ</h2>
+          <p class="section-subtitle" data-i18n="musicSub">كل أغنية هنا ليها إحساس وذكرى خاصة بينا</p>
+        </div>
+
+        <div class="music-layout">
+          <!-- Vinyl Player -->
+          <div class="glass-card vinyl-player-card">
+            <div class="vinyl-stage">
+              <div class="tonearm" id="tonearm" aria-hidden="true"></div>
+              <div class="vinyl-disc" id="vinyl-disc">
+                <div class="vinyl-grooves"></div>
+                <div class="vinyl-center">
+                  <img id="vinyl-cover" src="assets/photos/esraa-06-montazah-roses.jpg" alt="غلاف الأغنية" />
+                </div>
+              </div>
+            </div>
+
+            <div class="track-meta">
+              <h3 id="player-title" class="track-title">---</h3>
+              <p id="player-artist" class="track-artist">---</p>
+              <p id="player-dedication" class="track-dedication"></p>
+            </div>
+
+            <div class="seek-bar-wrap">
+              <span id="time-current" class="time-label">0:00</span>
+              <input id="seek-slider" type="range" min="0" max="100" value="0" aria-label="تقدم الأغنية" />
+              <span id="time-total" class="time-label">0:00</span>
+            </div>
+
+            <div class="player-controls">
+              <button id="btn-prev-track" class="icon-btn" type="button" aria-label="الأغنية السابقة">⏮</button>
+              <button id="btn-play-pause" class="play-btn" type="button" aria-label="تشغيل أو إيقاف">▶</button>
+              <button id="btn-next-track" class="icon-btn" type="button" aria-label="الأغنية التالية">⏭</button>
+            </div>
+
+            <div class="player-extra-row">
+              <label class="volume-wrap">
+                <span>🔊</span>
+                <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.7" aria-label="مستوى الصوت" />
+              </label>
+              <a id="external-song-link" class="pill-btn hidden" href="#" target="_blank" rel="noopener noreferrer" data-i18n="openExternal">
+                اسمعيها كاملة ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Playlist & Spotify Embed -->
+          <div class="playlist-column">
+            <div class="glass-card playlist-card">
+              <h3 class="playlist-heading" data-i18n="playlistHeading">قائمة أغانينا 🎶</h3>
+              <ul class="playlist-list" id="playlist-list"></ul>
+            </div>
+
+            <div id="spotify-embed-card" class="glass-card spotify-card hidden">
+              <div class="spotify-header">
+                <span class="spotify-badge" data-i18n="spotifyTitle">اسمعي الأغنية دي مني ليكِ 💚</span>
+              </div>
+              <iframe
+                id="spotify-iframe"
+                title="Spotify Player"
+                style="border-radius:14px"
+                src=""
+                width="100%"
+                height="152"
+                frameborder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         7. REASONS WHY I LOVE YOU (LOVE JAR)
+         ========================================================= -->
+    <section id="love-jar" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="jarKicker">برطمان السعادة</span>
+          <h2 class="section-title" data-i18n="jarTitle">ليه بحبك؟</h2>
+          <p class="section-subtitle" data-i18n="jarSub">اضغطي على البرطمان واسحبي ورقة كل ما تحبي تبتسمي</p>
+        </div>
+
+        <div class="jar-stage">
+          <button id="jar-trigger" class="jar-visual" type="button" aria-label="اسحبي سبب جديد">
+            <div class="jar-lid"></div>
+            <div class="jar-body">
+              <span class="jar-heart jh-1">❤</span>
+              <span class="jar-heart jh-2">💖</span>
+              <span class="jar-heart jh-3">✨</span>
+              <span class="jar-heart jh-4">💕</span>
+              <span class="jar-label" id="jar-label">اسحبي ورقة</span>
+            </div>
+          </button>
+
+          <div class="glass-card reason-note-card" id="reason-note-card">
+            <span class="reason-badge" id="reason-counter">ورقة #1</span>
+            <p class="reason-text" id="reason-text"></p>
+            <button id="reason-next-btn" class="btn-primary" type="button" data-i18n="jarButton">اسحبي سبب تاني 💌</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         8. "OPEN WHEN..." LETTERS
+         ========================================================= -->
+    <section id="open-when" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="lettersKicker">رسائل صغيرة</span>
+          <h2 class="section-title" data-i18n="lettersTitle">افتحيها لما...</h2>
+          <p class="section-subtitle" data-i18n="lettersSub">كلام شايلاهولك لأوقات معينة عشان أكون جنبك دايماً</p>
+        </div>
+
+        <div class="letters-grid" id="letters-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-heart">❤</p>
+      <p id="footer-text" class="footer-text"></p>
+      <p id="footer-signature" class="footer-signature"></p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MINI FLOATING MUSIC BAR (Visible once scrolled or playing)
+       ========================================================= -->
+  <div id="mini-player" class="mini-player hidden" aria-live="polite">
+    <img id="mini-cover" src="assets/photos/esraa-06-montazah-roses.jpg" alt="" class="mini-cover" />
+    <div class="mini-info">
+      <span id="mini-title" class="mini-title">---</span>
+      <span id="mini-artist" class="mini-artist">---</span>
+    </div>
+    <button id="mini-prev" class="mini-btn" type="button" aria-label="السابق">⏮</button>
+    <button id="mini-play" class="mini-btn mini-play-btn" type="button" aria-label="تشغيل أو إيقاف">▶</button>
+    <button id="mini-next" class="mini-btn" type="button" aria-label="التالي">⏭</button>
+  </div>
+
+  <!-- =========================================================
+       PHOTO LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="photo-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-photo-title">
+    <div class="modal-backdrop" data-close-modal="photo-modal"></div>
+    <div class="modal-content photo-modal-box">
+      <button class="modal-close" type="button" data-close-modal="photo-modal" aria-label="إغلاق">✕</button>
+      <div class="modal-photo-wrap">
+        <img id="modal-photo-img" src="" alt="" />
+      </div>
+      <div class="modal-photo-details">
+        <span id="modal-photo-date" class="modal-date"></span>
+        <h3 id="modal-photo-title"></h3>
+        <p id="modal-photo-story"></p>
+        <div class="modal-photo-actions">
+          <button id="modal-like-btn" class="pill-btn" type="button">❤ <span id="modal-like-count">0</span></button>
+          <div class="modal-nav-btns">
+            <button id="modal-prev-photo" class="pill-btn" type="button">‹</button>
+            <button id="modal-next-photo" class="pill-btn" type="button">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       OPEN WHEN LETTER MODAL
+       ========================================================= -->
+  <div id="letter-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-letter-title">
+    <div class="modal-backdrop" data-close-modal="letter-modal"></div>
+    <div class="modal-content letter-modal-box">
+      <button class="modal-close" type="button" data-close-modal="letter-modal" aria-label="إغلاق">✕</button>
+      <div class="letter-modal-emoji" id="modal-letter-emoji">💌</div>
+      <h3 id="modal-letter-title" class="letter-modal-title"></h3>
+      <p id="modal-letter-body" class="letter-modal-body"></p>
+      <p id="modal-letter-sign" class="letter-modal-sign"></p>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
